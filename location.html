@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Location — VetCare Clinic</title>
+  <meta name="description" content="Find VetCare Clinic at 14 Gulberg Main Boulevard, Lahore. Open Sunday–Friday, 10AM–8PM."/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <div class="page-hero__label">📍 Find Us</div>
+    <h1 class="page-hero__title">Our Location</h1>
+    <p class="page-hero__sub">Conveniently located in the heart of Gulberg, Lahore. Easy parking and public transport access.</p>
+  </div>
+
+  <section style="max-width:1100px; margin:0 auto; padding:3rem clamp(1rem,4vw,2rem);">
+
+    <!-- MAP -->
+    <div class="map-container" style="margin-bottom:2.5rem;">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.1934!2d74.3296!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391904ea47f48e51%3A0xee2c3d5b4e7c5b0!2sGulberg%20Main%20Boulevard%2C%20Lahore!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="VetCare Clinic Location Map">
+      </iframe>
+    </div>
+
+    <!-- DETAILS GRID -->
+    <div class="location-details">
+      <div class="card">
+        <div class="card__icon">🏥</div>
+        <h3 class="card__title">Clinic Address</h3>
+        <p class="card__text">
+          14 Gulberg Main Boulevard<br/>
+          Lahore, Punjab 54000<br/>
+          Pakistan
+        </p>
+        <a href="https://maps.google.com/?q=Gulberg+Main+Boulevard+Lahore" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="margin-top:1rem; display:inline-flex;">🗺 Open in Maps</a>
+      </div>
+
+      <div class="card">
+        <div class="card__icon">🕐</div>
+        <h3 class="card__title">Opening Hours</h3>
+        <p class="card__text" style="margin-bottom:0.75rem;">
+          <strong style="color:var(--text-primary);">Sunday – Friday</strong><br/>
+          10:00 AM – 8:00 PM
+        </p>
+        <p class="card__text">
+          <span style="color:var(--danger); font-weight:600;">Saturday</span><br/>
+          Closed
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon">🚗</div>
+        <h3 class="card__title">Getting Here</h3>
+        <p class="card__text">
+          <strong style="color:var(--text-primary);">By Car:</strong> Ample parking available in our dedicated lot on the south side of the building.<br/><br/>
+          <strong style="color:var(--text-primary);">By Bus:</strong> Routes 14, 32, and 57 stop within 200 m of our entrance.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon">📞</div>
+        <h3 class="card__title">Contact</h3>
+        <p class="card__text" style="margin-bottom:0.75rem;">
+          Need directions or assistance? Give us a call.
+        </p>
+        <a href="tel:+923265537785" class="btn btn-primary btn-sm" style="display:inline-flex; margin-bottom:0.75rem;">📞 +92 326 553 7785</a>
+        <br/>
+        <a href="mailto:abdullahsubhan2512@gmail.com" class="btn btn-secondary btn-sm" style="display:inline-flex;">✉️ Email Us</a>
+      </div>
+    </div>
+
+    <!-- LANDMARKS STRIP -->
+    <div class="hours-strip" style="margin-top:2.5rem;">
+      <div class="item">🏬 <span class="label">Nearby:</span><span class="val">Gulberg Galleria Shopping Mall</span></div>
+      <div class="item">🌳 <span class="label">Near:</span><span class="val">Jilani Park</span></div>
+      <div class="item">🚉 <span class="label">Metro:</span><span class="val">Gulberg Station — 5 min walk</span></div>
+    </div>
+
+  </section>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="justify-content:center; padding-top:1rem;">
+    <span style="font-size:0.82rem;color:var(--text-muted);">© 2025 VetCare Clinic · 14 Gulberg Main Boulevard, Lahore</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    injectNav('location.html');
+  });
+</script>
+</body>
+</html>

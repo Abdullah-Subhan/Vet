@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Sign Up — VetCare Clinic</title>
+  <meta name="description" content="Sign in to your VetCare account or create a new account to book appointments online."/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="page-wrap">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🐾</div>
+        <span>VetCare Clinic</span>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.35rem;">Your pet's health, our priority</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tab-login" role="tab" onclick="switchTab('login')">Log In</button>
+        <button class="auth-tab" id="tab-signup" role="tab" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form class="auth-form active" id="form-login" novalidate onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input class="form-input" type="email" id="login-email" placeholder="you@example.com" required autocomplete="email"/>
+          <div class="form-error" id="login-email-err"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-input" type="password" id="login-password" placeholder="Your password" required autocomplete="current-password"/>
+          <div class="form-error" id="login-pass-err"></div>
+        </div>
+        <div class="form-error" id="login-global-err" style="margin-bottom:0.75rem;"></div>
+        <button class="btn btn-primary btn-full" type="submit" id="btn-login">Log In to My Account</button>
+        <p class="auth-divider" style="margin-top:1.25rem;">Don't have an account? <a href="#" onclick="switchTab('signup'); return false;" style="color:var(--accent); font-weight:600;">Sign Up</a></p>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form class="auth-form" id="form-signup" novalidate onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Name</label>
+          <input class="form-input" type="text" id="signup-name" placeholder="Jane Doe" required autocomplete="name"/>
+          <div class="form-error" id="signup-name-err"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Email Address</label>
+          <input class="form-input" type="email" id="signup-email" placeholder="you@example.com" required autocomplete="email"/>
+          <div class="form-error" id="signup-email-err"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Password</label>
+          <input class="form-input" type="password" id="signup-password" placeholder="At least 6 characters" required autocomplete="new-password"/>
+          <div class="form-error" id="signup-pass-err"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-password2">Confirm Password</label>
+          <input class="form-input" type="password" id="signup-password2" placeholder="Repeat your password" required autocomplete="new-password"/>
+          <div class="form-error" id="signup-pass2-err"></div>
+        </div>
+        <div class="form-error" id="signup-global-err" style="margin-bottom:0.75rem;"></div>
+        <button class="btn btn-primary btn-full" type="submit" id="btn-signup">Create My Account</button>
+        <p class="auth-divider" style="margin-top:1.25rem;">Already have an account? <a href="#" onclick="switchTab('login'); return false;" style="color:var(--accent); font-weight:600;">Log In</a></p>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    injectNav('login.html');
+
+    // Redirect logged-in users
+    if (isLoggedIn()) {
+      const redirect = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+      window.location.href = redirect;
+      return;
+    }
+
+    // Check tab param
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab === 'signup') switchTab('signup');
+  });
+
+  function clearErrors() {
+    ['login-email-err','login-pass-err','login-global-err',
+     'signup-name-err','signup-email-err','signup-pass-err','signup-pass2-err','signup-global-err']
+      .forEach(id => { const el = document.getElementById(id); if(el) el.textContent = ''; });
+  }
+
+  function switchTab(tab) {
+    clearErrors();
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+    document.getElementById('form-login').classList.toggle('active', tab === 'login');
+    document.getElementById('form-signup').classList.toggle('active', tab === 'signup');
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    clearErrors();
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    let ok = true;
+    if (!email) { document.getElementById('login-email-err').textContent = 'Email is required.'; ok=false; }
+    if (!password) { document.getElementById('login-pass-err').textContent = 'Password is required.'; ok=false; }
+    if (!ok) return;
+
+    const result = logIn(email, password);
+    if (!result.ok) {
+      document.getElementById('login-global-err').textContent = result.error;
+      return;
+    }
+    showToast('Welcome back! Redirecting…', 'success');
+    const redirect = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+    setTimeout(() => { window.location.href = redirect; }, 900);
+  }
+
+  function handleSignup(e) {
+    e.preventDefault();
+    clearErrors();
+    const name      = document.getElementById('signup-name').value.trim();
+    const email     = document.getElementById('signup-email').value.trim();
+    const password  = document.getElementById('signup-password').value;
+    const password2 = document.getElementById('signup-password2').value;
+    let ok = true;
+    if (!name)     { document.getElementById('signup-name-err').textContent = 'Name is required.'; ok=false; }
+    if (!email)    { document.getElementById('signup-email-err').textContent = 'Email is required.'; ok=false; }
+    if (!password) { document.getElementById('signup-pass-err').textContent = 'Password is required.'; ok=false; }
+    else if (password.length < 6) { document.getElementById('signup-pass-err').textContent = 'Password must be at least 6 characters.'; ok=false; }
+    if (password !== password2) { document.getElementById('signup-pass2-err').textContent = 'Passwords do not match.'; ok=false; }
+    if (!ok) return;
+
+    const result = signUp(name, email, password);
+    if (!result.ok) { document.getElementById('signup-global-err').textContent = result.error; return; }
+    showToast('Account created! Welcome to VetCare 🎉', 'success');
+    setTimeout(() => { window.location.href = 'index.html'; }, 900);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — VetCare Clinic</title>
+  <meta name="description" content="Learn about VetCare Clinic — our story, our specialist vets, and our mission to provide the best veterinary care for every type of pet."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .mission-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; margin-top:2.5rem; }
+    .mission-card { background:var(--bg-1); border:1px solid var(--glass-border); border-radius:var(--radius-lg); padding:1.75rem; transition:var(--transition); }
+    .mission-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-card); }
+    .mission-icon { font-size:2rem; margin-bottom:0.75rem; }
+    .mission-card h3 { font-size:1rem; font-weight:700; margin-bottom:0.5rem; }
+    .mission-card p { font-size:0.875rem; color:var(--text-secondary); line-height:1.65; }
+    .hours-table { width:100%; border-collapse:collapse; }
+    .hours-table td { padding:0.6rem 0; border-bottom:1px solid var(--glass-border); font-size:0.9rem; }
+    .hours-table td:first-child { color:var(--text-secondary); width:50%; }
+    .hours-table td:last-child { font-weight:600; text-align:right; }
+    .open  { color:var(--success); }
+    .closed{ color:var(--danger); }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <div class="page-hero__label">🏥 Our Story</div>
+    <h1 class="page-hero__title">About VetCare Clinic</h1>
+    <p class="page-hero__sub">15 years of passionate, expert veterinary care — because every pet deserves the very best.</p>
+  </div>
+
+  <!-- STATS -->
+  <section style="max-width:1100px;margin:0 auto;padding:3rem clamp(1rem,4vw,2rem) 1rem;">
+    <div class="stat-strip">
+      <div class="stat-item"><div class="stat-num">2010</div><div class="stat-label">Year Founded</div></div>
+      <div class="stat-item"><div class="stat-num">3K+</div><div class="stat-label">Pets Treated</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Specialists</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Species We Cover</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Owner Satisfaction</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STORY + TIMELINE -->
+  <section style="max-width:1100px;margin:0 auto;padding:3rem clamp(1rem,4vw,2rem);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+      <div>
+        <div class="section-label">📖 Our Story</div>
+        <h2 class="section-title">Built on a Love for Animals</h2>
+        <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.8;margin-bottom:1rem;">
+          VetCare Clinic was founded in 2010 by Dr. Sam Altman with a simple but powerful belief: every pet, regardless of species, deserves compassionate, expert medical care. What began as a small practice focused on domestic mammals quickly grew as the community's trust — and our team — expanded.
+        </p>
+        <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.8;margin-bottom:1rem;">
+          Today, we are a multi-specialist clinic proud to serve mammals, birds, reptiles, amphibians, and fish. Our team of five dedicated veterinarians brings decades of combined experience and a genuine passion for animal welfare.
+        </p>
+        <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.8;">
+          Our state-of-the-art facility is designed with both pets and their owners in mind — calm, clean, and welcoming.
+        </p>
+      </div>
+
+      <div>
+        <div class="section-label" style="margin-bottom:1.25rem;">🕐 Milestones</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>2010 — Founded</h4>
+            <p>Dr. Sam Altman opens VetCare Clinic with a focus on mammalian medicine.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2013 — Avian & Reptile Unit</h4>
+            <p>Dr. Mark and Dr. Bill join the team, expanding care to birds and reptiles.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2016 — Aquatic Specialists</h4>
+            <p>Dr. Elon pioneers amphibian and fish care at the clinic.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2019 — New Facility</h4>
+            <p>Moved to our current modern facility on Gulberg Main Boulevard.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2022 — Online Booking</h4>
+            <p>Launched real-time online appointment booking for all patients.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2024 — Award Winner</h4>
+            <p>Named Best Veterinary Clinic in Lahore for the 4th consecutive year.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MISSION & VALUES -->
+  <section style="max-width:1100px;margin:0 auto;padding:3rem clamp(1rem,4vw,2rem);">
+    <div style="text-align:center;margin-bottom:2rem;">
+      <div class="section-label">💡 Our Values</div>
+      <h2 class="section-title">What We Stand For</h2>
+    </div>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="mission-icon">❤️</div>
+        <h3>Compassion First</h3>
+        <p>Every animal is treated with kindness and care from the moment they walk through our doors.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon">🔬</div>
+        <h3>Scientific Excellence</h3>
+        <p>Our vets stay current with the latest research and diagnostic technologies.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon">🤝</div>
+        <h3>Owner Partnership</h3>
+        <p>We believe in transparent communication and involving pet owners in care decisions.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon">🌍</div>
+        <h3>All Species Welcome</h3>
+        <p>From golden retrievers to axolotls — we have a specialist for every beloved pet.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- VET TEAM -->
+  <section style="max-width:1100px;margin:0 auto;padding:3rem clamp(1rem,4vw,2rem);">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <div class="section-label">👨‍⚕️ The Team</div>
+      <h2 class="section-title">Meet Our Specialists</h2>
+      <p class="section-sub" style="margin:0 auto;">Each vet is certified, experienced, and deeply committed to animal welfare.</p>
+    </div>
+    <div class="grid grid-3">
+
+      <div class="vet-card" style="text-align:left; display:flex; flex-direction:column; gap:0.6rem;">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="vet-avatar" style="width:60px;height:60px;font-size:1.5rem;flex-shrink:0;">👨‍⚕️</div>
+          <div>
+            <div class="vet-name">Dr. Sam Altman</div>
+            <div class="vet-spec" style="margin:0;">Mammals</div>
+          </div>
+        </div>
+        <p class="vet-bio">Founder of VetCare Clinic with 15+ years in mammalian medicine. Specialises in internal medicine, surgery, and preventive care for dogs, cats, and small mammals.</p>
+        <div style="font-size:0.8rem;color:var(--text-muted);">🎓 BVM&S, RCVS · MRCVS</div>
+      </div>
+
+      <div class="vet-card" style="text-align:left; display:flex; flex-direction:column; gap:0.6rem;">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="vet-avatar" style="width:60px;height:60px;font-size:1.5rem;flex-shrink:0;">🧑‍⚕️</div>
+          <div>
+            <div class="vet-name">Dr. Jeffrey</div>
+            <div class="vet-spec" style="margin:0;">Mammals</div>
+          </div>
+        </div>
+        <p class="vet-bio">Expert in small mammal diagnostics and nutritional counselling. Known for a gentle, patient approach especially with anxious animals.</p>
+        <div style="font-size:0.8rem;color:var(--text-muted);">🎓 DVM, University of Melbourne</div>
+      </div>
+
+      <div class="vet-card" style="text-align:left; display:flex; flex-direction:column; gap:0.6rem;">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="vet-avatar" style="width:60px;height:60px;font-size:1.5rem;flex-shrink:0;">👨‍🔬</div>
+          <div>
+            <div class="vet-name">Dr. Elon</div>
+            <div class="vet-spec" style="margin:0;">Amphibians & Fish</div>
+          </div>
+        </div>
+        <p class="vet-bio">Pioneer in aquatic and amphibian medicine. Consults on habitat design, water quality, and disease management for exotic aquatic pets.</p>
+        <div style="font-size:0.8rem;color:var(--text-muted);">🎓 BSc Zoology · DVM, Aquatics Cert.</div>
+      </div>
+
+      <div class="vet-card" style="text-align:left; display:flex; flex-direction:column; gap:0.6rem;">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="vet-avatar" style="width:60px;height:60px;font-size:1.5rem;flex-shrink:0;">🧑‍🔬</div>
+          <div>
+            <div class="vet-name">Dr. Bill</div>
+            <div class="vet-spec" style="margin:0;">Reptiles</div>
+          </div>
+        </div>
+        <p class="vet-bio">Herpetological medicine specialist handling snakes, lizards, turtles, tortoises, and chameleons. Expert in thermal regulation disorders.</p>
+        <div style="font-size:0.8rem;color:var(--text-muted);">🎓 DVM · Herpetology Specialist</div>
+      </div>
+
+      <div class="vet-card" style="text-align:left; display:flex; flex-direction:column; gap:0.6rem;">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="vet-avatar" style="width:60px;height:60px;font-size:1.5rem;flex-shrink:0;">👩‍⚕️</div>
+          <div>
+            <div class="vet-name">Dr. Mark</div>
+            <div class="vet-spec" style="margin:0;">Birds</div>
+          </div>
+        </div>
+        <p class="vet-bio">Avian specialist certified in exotic bird surgery, behavioural medicine, and nutritional therapy for parrots, finches, raptors, and more.</p>
+        <div style="font-size:0.8rem;color:var(--text-muted);">🎓 DVM · Avian Medicine Cert.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HOURS TABLE -->
+  <section style="max-width:600px;margin:0 auto;padding:3rem clamp(1rem,4vw,2rem);">
+    <div style="text-align:center;margin-bottom:1.75rem;">
+      <div class="section-label">🕐 Hours</div>
+      <h2 class="section-title">Clinic Opening Hours</h2>
+    </div>
+    <div class="card" style="background:var(--bg-1);">
+      <table class="hours-table">
+        <tbody>
+          <tr><td>Sunday</td><td class="open">10:00 AM – 8:00 PM</td></tr>
+          <tr><td>Monday</td><td class="open">10:00 AM – 8:00 PM</td></tr>
+          <tr><td>Tuesday</td><td class="open">10:00 AM – 8:00 PM</td></tr>
+          <tr><td>Wednesday</td><td class="open">10:00 AM – 8:00 PM</td></tr>
+          <tr><td>Thursday</td><td class="open">10:00 AM – 8:00 PM</td></tr>
+          <tr><td>Friday</td><td class="open">10:00 AM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td class="closed">Closed</td></tr>
+        </tbody>
+      </table>
+      <div class="hours-strip" style="margin-top:1.25rem; padding:0.75rem 0 0; border-top:1px solid var(--glass-border);">
+        <div class="item">📅 <span class="val">Each slot lasts 1 hour</span></div>
+        <div class="item">⏰ <span class="val">10 slots per day</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="appointments.html" class="btn btn-primary">📅 Book an Appointment</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-bottom" style="justify-content:center; padding-top:1rem;">
+    <span style="font-size:0.82rem;color:var(--text-muted);">© 2025 VetCare Clinic · Open Sunday–Friday, 10 AM–8 PM</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    injectNav('about.html');
+  });
+</script>
+</body>
+</html>

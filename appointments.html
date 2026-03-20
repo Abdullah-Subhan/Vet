@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book an Appointment — VetCare Clinic</title>
+  <meta name="description" content="Book a veterinary appointment at VetCare Clinic. Choose your animal type, date, vet, and time slot. Open Sunday–Friday, 10AM–8PM."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .my-appts-section { background: var(--bg-1); border-top: 1px solid var(--glass-border); padding: 2.5rem clamp(1rem,4vw,2rem); }
+    .my-appts-section h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .badge-count { display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%; background:var(--accent-grad);color:#fff;font-size:0.72rem;font-weight:700;margin-left:8px; }
+    .cancel-btn { background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); color:var(--danger); padding:4px 12px; border-radius:var(--radius-sm); font-size:0.78rem; font-weight:600; cursor:pointer; transition:var(--transition); }
+    .cancel-btn:hover { background:rgba(239,68,68,0.2); }
+    .confirm-box { background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2); border-radius:var(--radius-md); padding:1.5rem; text-align:center; }
+    .confirm-box .checkmark { font-size:3rem; margin-bottom:0.75rem; }
+    .confirm-box h3 { font-size:1.2rem; font-weight:700; color:var(--success); margin-bottom:0.5rem; }
+    .confirm-box p { font-size:0.9rem; color:var(--text-secondary); }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <div class="page-hero__label">📅 Appointments</div>
+    <h1 class="page-hero__title">Book an Appointment</h1>
+    <p class="page-hero__sub">Select your animal type, preferred date and time. Your slot is reserved for 1 hour.</p>
+  </div>
+
+  <div id="appt-content"><!-- rendered by JS --></div>
+
+  <div class="my-appts-section" id="my-appts-section" style="display:none;">
+    <h3>My Upcoming Appointments <span class="badge-count" id="my-appts-count">0</span></h3>
+    <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">Your booked slots — shown from most recent.</p>
+    <div class="my-appt-list" id="my-appts-list"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="justify-content:center; padding-top:1rem;">
+    <span style="font-size:0.82rem;color:var(--text-muted);">© 2025 VetCare Clinic · Open Sunday–Friday, 10 AM–8 PM</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+/* ── State ─────────────────────────────────────── */
+let state = {
+  step: 1,               // 1=animal, 2=date, 3=slot, 4=confirm
+  animal: null,
+  date: null,
+  vet: null,
+  time: null,
+  petName: '',
+};
+
+/* ── Animals ───────────────────────────────────── */
+const ANIMALS = [
+  { key:'mammal',    label:'Mammal',    emoji:'🐶', examples:'Dog, Cat, Rabbit…' },
+  { key:'bird',      label:'Bird',      emoji:'🦜', examples:'Parrot, Budgie…' },
+  { key:'reptile',   label:'Reptile',   emoji:'🦎', examples:'Snake, Lizard…' },
+  { key:'amphibian', label:'Amphibian', emoji:'🐸', examples:'Frog, Salamander…' },
+  { key:'fish',      label:'Fish',      emoji:'🐟', examples:'Goldfish, Betta…' },
+];
+
+/* ── Render ────────────────────────────────────── */
+function render() {
+  const el = document.getElementById('appt-content');
+  if (!isLoggedIn()) {
+    el.innerHTML = `
+      <div class="login-prompt">
+        <div class="icon">🔐</div>
+        <h2>Login Required</h2>
+        <p>You need to be logged in to book an appointment. It only takes a moment!</p>
+        <a href="login.html?redirect=appointments.html&tab=login" class="btn btn-primary">Log In</a>
+        <a href="login.html?redirect=appointments.html&tab=signup" class="btn btn-secondary">Create an Account</a>
+      </div>`;
+    return;
+  }
+
+  let html = '<div class="appt-wrap">';
+
+  // ── Step 1: Animal ──────────────────────────────
+  html += `
+  <div class="appt-step">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Choose Animal Type</div>
+        <div class="step-sub">We'll assign the right vet automatically.</div>
+      </div>
+    </div>
+    <div class="animal-grid">`;
+  ANIMALS.forEach(a => {
+    html += `
+      <button class="animal-btn ${state.animal===a.key?'selected':''}" onclick="selectAnimal('${a.key}')">
+        <span class="emoji">${a.emoji}</span>
+        <span>${a.label}</span>
+        <span style="font-size:0.72rem;color:var(--text-muted);margin-top:-4px;">${a.examples}</span>
+      </button>`;
+  });
+  html += '</div></div>';
+
+  if (!state.animal) { html += '</div>'; el.innerHTML=html; renderMyAppts(); return; }
+
+  // Show assigned vet(s)
+  const vets = getVetsForAnimal(state.animal);
+  html += `<div style="padding: 0 0 0.25rem; margin-top:-1rem;">
+    <div class="vet-pill">👨‍⚕️ Assigned Vet${vets.length>1?'s':''}: ${vets.map(v=>'Dr. '+v).join(' / ')}</div>
+  </div>`;
+
+  // ── Step 2: Pet name & Date ─────────────────────
+  const minDate = getMinDate();
+  html += `
+  <div class="appt-step">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Enter Pet Name & Choose Date</div>
+        <div class="step-sub">Clinic is open Sunday–Friday. Saturdays are closed.</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="pet-name">Your Pet's Name</label>
+      <input class="form-input" type="text" id="pet-name" placeholder="e.g. Fluffy" value="${state.petName}" oninput="state.petName=this.value" style="max-width:340px;"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="date-pick">Appointment Date</label>
+      <input class="form-input" type="date" id="date-pick" min="${minDate}" value="${state.date||''}" onchange="selectDate(this.value)" style="max-width:240px;" />
+      <div class="form-hint">Saturdays are unavailable.</div>
+      <div class="form-error" id="date-err"></div>
+    </div>
+  </div>`;
+
+  if (!state.date) { html += '</div>'; el.innerHTML=html; renderMyAppts(); return; }
+
+  // ── Step 3: Select Vet (if multiple) & Time Slot ──
+  html += `
+  <div class="appt-step">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Choose Time Slot</div>
+        <div class="step-sub">1-hour slots. Red = unavailable (already booked).</div>
+      </div>
+    </div>`;
+
+  // If multiple vets, show selector
+  if (vets.length > 1) {
+    html += `
+    <div class="form-group">
+      <label class="form-label">Select Vet</label>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.25rem;">`;
+    vets.forEach(v => {
+      html += `<button class="animal-btn ${state.vet===v?'selected':''}" style="flex:0 0 auto;padding:0.75rem 1.25rem;flex-direction:row;gap:8px;" onclick="selectVet('${v}')">👨‍⚕️ Dr. ${v}</button>`;
+    });
+    html += '</div></div>';
+    if (!state.vet) { html += '</div></div>'; el.innerHTML=html; renderMyAppts(); return; }
+  } else {
+    state.vet = vets[0];
+  }
+
+  html += '<div class="slot-grid">';
+  TIME_SLOTS.forEach(slot => {
+    const taken = isSlotTaken(state.date, slot.value, state.vet);
+    const sel   = state.time === slot.value;
+    if (taken) {
+      html += `<button class="slot-btn booked" disabled>${slot.label}</button>`;
+    } else {
+      html += `<button class="slot-btn ${sel?'selected':''}" onclick="selectTime('${slot.value}')">${slot.label}</button>`;
+    }
+  });
+  html += '</div></div>';
+
+  if (!state.time) { html += '</div>'; el.innerHTML=html; renderMyAppts(); return; }
+
+  // ── Step 4: Review & Confirm ────────────────────
+  const slotLabel = TIME_SLOTS.find(s=>s.value===state.time)?.label;
+  const animalLabel = ANIMALS.find(a=>a.key===state.animal)?.label;
+  html += `
+  <div class="appt-step">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Confirm Appointment</div>
+        <div class="step-sub">Review your details before confirming.</div>
+      </div>
+    </div>
+    <div class="appt-summary">
+      <div class="appt-summary-row"><span class="key">Pet Name</span><span class="val">${state.petName || 'Not specified'}</span></div>
+      <div class="appt-summary-row"><span class="key">Animal Type</span><span class="val">${animalLabel}</span></div>
+      <div class="appt-summary-row"><span class="key">Assigned Vet</span><span class="val">Dr. ${state.vet}</span></div>
+      <div class="appt-summary-row"><span class="key">Date</span><span class="val">${formatDate(state.date)}</span></div>
+      <div class="appt-summary-row"><span class="key">Time Slot</span><span class="val">${slotLabel}</span></div>
+      <div class="appt-summary-row"><span class="key">Duration</span><span class="val">1 Hour</span></div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="confirmBooking()" id="confirm-btn">✅ Confirm Booking</button>
+      <button class="btn btn-secondary" onclick="resetBooking()">← Start Over</button>
+    </div>
+  </div>`;
+
+  html += '</div>';
+  el.innerHTML = html;
+  renderMyAppts();
+}
+
+/* ── Actions ────────────────────────────────────── */
+function selectAnimal(key) {
+  state.animal = key; state.vet=null; state.time=null;
+  render();
+}
+function selectVet(vet) {
+  state.vet = vet; state.time=null;
+  render();
+}
+function selectDate(val) {
+  const errEl = document.getElementById('date-err');
+  if (!val) return;
+  if (!isClinicDay(val)) {
+    if(errEl) errEl.textContent = 'The clinic is closed on Saturdays. Please choose another day.';
+    state.date = null; state.time=null;
+    return;
+  }
+  state.date = val; state.time=null;
+  render();
+}
+function selectTime(val) {
+  state.time = val;
+  // Save pet name from input before re-render
+  const petInput = document.getElementById('pet-name');
+  if (petInput) state.petName = petInput.value;
+  render();
+}
+function resetBooking() {
+  state = {step:1,animal:null,date:null,vet:null,time:null,petName:''};
+  render();
+}
+
+function confirmBooking() {
+  const petInput = document.getElementById('pet-name');
+  if (petInput) state.petName = petInput.value.trim();
+
+  const result = bookSlot(state.date, state.time, state.vet, state.animal, state.petName);
+  if (!result.ok) { showToast(result.error, 'error'); return; }
+
+  // Show success
+  const slotLabel = TIME_SLOTS.find(s=>s.value===state.time)?.label;
+  const animalLabel = ANIMALS.find(a=>a.key===state.animal)?.label;
+  const el = document.getElementById('appt-content');
+  el.innerHTML = `
+  <div class="appt-wrap">
+    <div class="confirm-box">
+      <div class="checkmark">🎉</div>
+      <h3>Appointment Confirmed!</h3>
+      <p style="margin-bottom:1rem;">You're all set. Please arrive 5 minutes early.</p>
+      <div class="appt-summary" style="text-align:left;margin-bottom:1.5rem;">
+        <div class="appt-summary-row"><span class="key">Pet</span><span class="val">${state.petName||'N/A'}</span></div>
+        <div class="appt-summary-row"><span class="key">Animal</span><span class="val">${animalLabel}</span></div>
+        <div class="appt-summary-row"><span class="key">Vet</span><span class="val">Dr. ${state.vet}</span></div>
+        <div class="appt-summary-row"><span class="key">Date</span><span class="val">${formatDate(state.date)}</span></div>
+        <div class="appt-summary-row"><span class="key">Time</span><span class="val">${slotLabel}</span></div>
+      </div>
+      <button class="btn btn-primary" onclick="resetBooking()">Book Another Appointment</button>
+    </div>
+  </div>`;
+  showToast('Appointment booked! 🎉', 'success');
+  renderMyAppts();
+}
+
+/* ── My Appointments ────────────────────────────── */
+function renderMyAppts() {
+  const section = document.getElementById('my-appts-section');
+  const list    = document.getElementById('my-appts-list');
+  const count   = document.getElementById('my-appts-count');
+  if (!isLoggedIn()) { section.style.display='none'; return; }
+
+  const appts = getMyAppointments().sort((a,b)=>new Date(a.date+' '+a.time)-new Date(b.date+' '+b.time));
+  count.textContent = appts.length;
+  section.style.display = appts.length ? 'block' : 'none';
+
+  if (!appts.length) { list.innerHTML='<div class="empty-state">No upcoming appointments.</div>'; return; }
+
+  list.innerHTML = appts.map(a => {
+    const slotLabel = TIME_SLOTS.find(s=>s.value===a.time)?.label || a.time;
+    const animalLabel = ANIMALS.find(x=>x.key===a.animal)?.label || a.animal;
+    return `
+    <div class="my-appt-item">
+      <div class="info">
+        <div class="date-time">📅 ${formatDate(a.date)} · ${slotLabel}</div>
+        <div class="details">🐾 ${a.petName||'(no name)'} (${animalLabel}) · 👨‍⚕️ Dr. ${a.vet}</div>
+      </div>
+      <button class="cancel-btn" onclick="handleCancel('${a.id}')">Cancel</button>
+    </div>`;
+  }).join('');
+}
+
+function handleCancel(id) {
+  if (!confirm('Cancel this appointment?')) return;
+  cancelAppointment(id);
+  showToast('Appointment cancelled.', 'info');
+  renderMyAppts();
+}
+
+/* ── Init ───────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  injectNav('appointments.html');
+  render();
+});
+</script>
+</body>
+</html>

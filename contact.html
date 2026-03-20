@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — VetCare Clinic</title>
+  <meta name="description" content="Contact VetCare Clinic. Email: abdullahsubhan2512@gmail.com, Phone: +923265537785. Open Sunday–Friday, 10AM–8PM."/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <div class="page-hero__label">📬 Get in Touch</div>
+    <h1 class="page-hero__title">Contact Us</h1>
+    <p class="page-hero__sub">Have a question or need help picking the right appointment? We're here for you.</p>
+  </div>
+
+  <div class="contact-wrap">
+    <!-- INFO SIDE -->
+    <div>
+      <div class="section-label" style="margin-bottom:1.5rem;">📞 Reach Us Directly</div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📧</div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <a href="mailto:abdullahsubhan2512@gmail.com" class="contact-info-val" style="color:var(--accent);">abdullahsubhan2512@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📞</div>
+        <div>
+          <div class="contact-info-label">Phone</div>
+          <a href="tel:+923265537785" class="contact-info-val" style="color:var(--accent);">+92 326 553 7785</a>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">🕐</div>
+        <div>
+          <div class="contact-info-label">Clinic Hours</div>
+          <div class="contact-info-val">10:00 AM – 8:00 PM</div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px;">Sunday through Friday</div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📍</div>
+        <div>
+          <div class="contact-info-label">Address</div>
+          <div class="contact-info-val">14 Gulberg Main Boulevard</div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px;">Lahore, Punjab 54000, Pakistan</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:2rem; background:var(--bg-2);">
+        <div style="font-weight:700; margin-bottom:0.5rem;">🐾 Emergency?</div>
+        <p style="font-size:0.875rem;color:var(--text-secondary);">For after-hours emergencies, call us at <a href="tel:+923265537785" style="color:var(--accent);font-weight:600;">+92 326 553 7785</a>. We'll do our best to assist you.</p>
+      </div>
+    </div>
+
+    <!-- FORM SIDE -->
+    <div>
+      <div class="section-label" style="margin-bottom:1.5rem;">✉️ Send a Message</div>
+      <div class="card" style="background:var(--bg-1); padding:2rem;">
+        <form id="contact-form" novalidate onsubmit="handleContact(event)">
+          <div class="form-group">
+            <label class="form-label" for="c-name">Your Name</label>
+            <input class="form-input" type="text" id="c-name" placeholder="Jane Doe" required/>
+            <div class="form-error" id="c-name-err"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-email">Email Address</label>
+            <input class="form-input" type="email" id="c-email" placeholder="you@example.com" required/>
+            <div class="form-error" id="c-email-err"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-subject">Subject</label>
+            <select class="form-select" id="c-subject">
+              <option value="">Select a topic…</option>
+              <option>Appointment Inquiry</option>
+              <option>Medical Question</option>
+              <option>Billing / Pricing</option>
+              <option>Feedback</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-msg">Message</label>
+            <textarea class="form-textarea" id="c-msg" placeholder="How can we help you today?" required></textarea>
+            <div class="form-error" id="c-msg-err"></div>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit" id="c-submit">Send Message →</button>
+        </form>
+        <div id="contact-success" style="display:none;" class="card" style="background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.2);text-align:center;padding:2rem;margin-top:1rem;">
+          <div style="font-size:2.5rem;margin-bottom:0.75rem;">✅</div>
+          <h3 style="color:var(--success);margin-bottom:0.5rem;">Message Sent!</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="justify-content:center; padding-top:1rem;">
+    <span style="font-size:0.82rem;color:var(--text-muted);">© 2025 VetCare Clinic · Open Sunday–Friday, 10 AM–8 PM</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    injectNav('contact.html');
+  });
+
+  function handleContact(e) {
+    e.preventDefault();
+    const name  = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const msg   = document.getElementById('c-msg').value.trim();
+    let ok = true;
+    ['c-name-err','c-email-err','c-msg-err'].forEach(id => document.getElementById(id).textContent='');
+
+    if (!name)  { document.getElementById('c-name-err').textContent='Name is required.';    ok=false; }
+    if (!email) { document.getElementById('c-email-err').textContent='Email is required.';  ok=false; }
+    if (!msg)   { document.getElementById('c-msg-err').textContent='Message is required.';  ok=false; }
+    if (!ok) return;
+
+    // Simulate send
+    const btn = document.getElementById('c-submit');
+    btn.textContent = 'Sending…'; btn.disabled=true;
+    setTimeout(() => {
+      document.getElementById('contact-form').style.display='none';
+      const suc = document.getElementById('contact-success');
+      suc.style.display='block';
+      suc.style.background='rgba(34,197,94,0.08)';
+      suc.style.border='1px solid rgba(34,197,94,0.2)';
+      suc.style.borderRadius='var(--radius-md)';
+      suc.style.textAlign='center';
+      suc.style.padding='2rem';
+      showToast('Message sent successfully!', 'success');
+    }, 1200);
+  }
+</script>
+</body>
+</html>
